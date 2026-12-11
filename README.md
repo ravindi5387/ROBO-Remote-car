@@ -2,7 +2,7 @@
 
 A luxury dark-themed web dashboard for a Bluetooth-controlled Arduino Uno robot car. The local Node.js gateway owns the Windows Bluetooth serial port; the React dashboard talks to that gateway over Socket.IO/WebSocket.
 
-> **Live demo:** [Open the read-only dashboard](https://ravindi5387.github.io/ROBO-Remote-car/). The hosted preview has no hardware connection and cannot drive a car. Run the application locally to use Bluetooth COM5.
+> **Vercel demo:** [Open the read-only dashboard](https://robo-remote-car.vercel.app/). The hosted preview has no hardware connection and cannot drive a car. Run the application locally to use Bluetooth COM5.
 
 ## Dashboard screenshots
 
@@ -34,7 +34,7 @@ Node.js + Express gateway (laptop, port 3001)
 BM_151 Bluetooth SPP -> Arduino Uno -> L298N and sensors
 ```
 
-The public GitHub Pages build runs with `VITE_DEMO_MODE=true`. It disables the gateway connection and controls. Do not publish or port-forward the unauthenticated serial gateway to the public internet.
+The Vercel build detects the Vercel environment and disables the gateway connection and controls. Do not publish or port-forward the unauthenticated serial gateway to the public internet.
 
 ## Requirements
 
@@ -77,6 +77,6 @@ The backend stops on control lease expiry or link loss, and the sketch has its o
 
 See [`docs/HARDWARE.md`](docs/HARDWARE.md), [`docs/SETUP.md`](docs/SETUP.md), and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for more detail.
 
-## GitHub Pages deployment
+## Vercel deployment
 
-A GitHub Actions workflow builds the frontend as a read-only static demo on pushes to `main` or `master` and deploys it to GitHub Pages. The backend is intentionally not hosted. After the first push, enable **Settings → Pages → Build and deployment → GitHub Actions** if the repository has not enabled Pages yet. Deployment status and the final URL appear in the repository’s **Actions** tab.
+Import this GitHub repository into Vercel and keep the project root at the repository root. The included `vercel.json` installs frontend dependencies, builds the Vite app, and serves `frontend/dist`. The Vercel build disables serial and motor controls automatically; the Node.js serial gateway must stay on the local laptop.
