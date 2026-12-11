@@ -2,7 +2,7 @@
 
 A luxury dark-themed web dashboard for a Bluetooth-controlled Arduino Uno robot car. The local Node.js gateway owns the Windows Bluetooth serial port; the React dashboard talks to that gateway over Socket.IO/WebSocket.
 
-> **Vercel demo:** [Open the read-only dashboard](https://robo-remote-car.vercel.app/). The hosted preview has no hardware connection and cannot drive a car. Run the application locally to use Bluetooth COM5.
+> **Netlify demo:** [Open the read-only dashboard](https://robo-remote-car.netlify.app/). The hosted preview has no hardware connection and cannot drive a car. Run the application locally to use Bluetooth COM5.
 
 ## Dashboard screenshots
 
@@ -77,6 +77,8 @@ The backend stops on control lease expiry or link loss, and the sketch has its o
 
 See [`docs/HARDWARE.md`](docs/HARDWARE.md), [`docs/SETUP.md`](docs/SETUP.md), and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for more detail.
 
-## Vercel deployment
+## Netlify deployment
 
-Import this GitHub repository into Vercel and keep the project root at the repository root. The included `vercel.json` installs frontend dependencies, builds the Vite app, and serves `frontend/dist`. The Vercel build disables serial and motor controls automatically; the Node.js serial gateway must stay on the local laptop.
+Import this GitHub repository into Netlify and keep the base directory at the repository root. The included `netlify.toml` installs the frontend dependencies, builds the Vite dashboard, and publishes `frontend/dist`. Name the site `robo-remote-car` if Netlify allows it to use the About-page link above. The Netlify build automatically disables serial and motor controls; keep the Node.js serial gateway on the laptop.
+
+The optional `vercel.json` remains available if you also deploy the dashboard on Vercel.
